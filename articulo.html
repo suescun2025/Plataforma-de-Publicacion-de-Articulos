@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artículo Detallado | Chronicle Editorial</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#0f172a", // Midnight Blue
+                    "secondary": "#f43f5e", // Coral
+                    "tertiary": "#64748b", // Slate Gray
+                    "background": "#f7f9fb", // Ghost White
+                    "surface": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "on-surface-variant": "#45464d",
+                    "outline-variant": "#e0e3e5",
+                    "surface-container": "#f2f4f6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "content-max": "720px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "stack-md": "16px",
+                    "container-max": "1280px",
+                    "unit": "4px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "ui-caption": ["Hanken Grotesk"],
+                    "headline-md": ["\"Source Serif 4\""],
+                    "ui-label-lg": ["Hanken Grotesk"],
+                    "display-lg": ["\"Source Serif 4\""],
+                    "ui-label-md": ["Hanken Grotesk"],
+                    "body-lg": ["\"Source Serif 4\""],
+                    "display-lg-mobile": ["\"Source Serif 4\""],
+                    "headline-md-mobile": ["\"Source Serif 4\""],
+                    "body-md": ["\"Source Serif 4\""]
+            },
+            "fontSize": {
+                    "ui-caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "ui-label-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "ui-label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .prose-editorial p { margin-bottom: 1.5rem; color: #191c1e; }
+        .prose-editorial blockquote {
+            border-left: 4px solid #f43f5e;
+            padding-left: 1.5rem;
+            font-style: italic;
+            font-size: 1.25rem;
+            margin: 2rem 0;
+            color: #45464d;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #f43f5e; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary selection:text-white">
+<!-- TopNavBar (Shared Component) -->
+<nav class="sticky top-0 z-50 w-full bg-primary border-b border-white/10">
+    <div class="flex justify-between items-center px-margin-mobile md:px-gutter max-w-container-max mx-auto h-16">
+        <div class="flex items-center gap-stack-lg">
+            <a class="text-headline-md font-headline-md font-bold text-white tracking-tighter" href="index.html">Punto Crítico</a>
+            <div class="hidden md:flex gap-stack-md items-center h-full">
+                <a class="text-white/70 hover:text-secondary transition-colors text-ui-label-lg font-ui-label-lg" href="index.html">Política</a>
+                <a class="text-secondary border-b-2 border-secondary pb-1 text-ui-label-lg font-ui-label-lg" href="index.html">Cultura</a>
+                <a class="text-white/70 hover:text-secondary transition-colors text-ui-label-lg font-ui-label-lg" href="index.html">Ciencia</a>
+                <a class="text-white/70 hover:text-secondary transition-colors text-ui-label-lg font-ui-label-lg" href="index.html">Opinión</a>
+                <a class="text-white/70 hover:text-secondary transition-colors text-ui-label-lg font-ui-label-lg" href="index.html">Archivo</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-stack-md">
+            <div class="hidden sm:flex items-center bg-white/10 rounded-full px-stack-md py-1.5 border border-white/20">
+                <span class="material-symbols-outlined text-white/50" style="font-size: 20px;">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-ui-label-md w-32 md:w-48 text-white placeholder-white/30" placeholder="Buscar..." type="text"/>
+            </div>
+            <a class="hidden md:block bg-secondary text-white px-stack-md py-stack-sm rounded hover:opacity-90 transition-all font-ui-label-md" href="editor.html">Publicar</a>
+            <div class="w-8 h-8 rounded-full bg-white/20 overflow-hidden border border-white/30">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdZMvJJvHbFCC-9yNuynowqMntYixnV8lev8dIolyLWRnDbT913YqN2nbohhD2UxDWVuld9vT0s9edH9W0COng-BqD99mnYInBpyJhsOm9VAlr008tkj6HNh_GH7RDD5QKvz7Is7WVNkQD6CjclxCMJLLh3xgACecvCu7CZXIiA1xGHicm9gFx57Kz39WZ36iGtM1SAVfxSt0h5d7XdNBG_SVISfOazxva2YVNnSGkvzcDukZoGWht"/>
+            </div>
+        </div>
+    </div>
+</nav>
+<main class="relative">
+<!-- Hero Article Section -->
+<header class="w-full pt-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="flex flex-col items-center text-center mb-stack-lg">
+<div class="flex items-center gap-2 mb-stack-sm">
+<span class="bg-tertiary/20 text-primary px-3 py-1 rounded-full text-ui-caption font-bold">Cultura</span>
+<span class="text-on-surface-variant text-ui-caption">•</span>
+<span class="text-on-surface-variant text-ui-caption font-ui-label-md">12 Min lectura</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg max-w-[900px] mb-stack-md text-primary leading-tight">
+                        La persistencia de la memoria analógica en la era del hipervínculo
+                    </h1>
+<div class="flex items-center gap-4 mt-stack-md">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtKKA6BSu_4NEY0Ic_FhbyoLeTIgnLD8MM7jy-_gn6g0Q2WHXrmTgK8Oo59brbKSIJ6eWnTrmAxZUqyGALU_A-BeSMknj1xzMakPXdyzM_TMueviH24YP8AP-bupDsRO_ZWE6u3i6yFCEBncY5MoopYtCzqFnceN5gn2qnrk2RPsXJ-nA-M-iYg2fzls3QM9q0DHvYK1L6s5y1CPOoqNEuBmUoSRyeYzCHQBfgW_s5Ble8XrwVWbyt"/>
+</div>
+<div class="text-left">
+<p class="font-ui-label-lg text-primary">Dr. Elena Valldeperas</p>
+<p class="font-ui-caption text-on-surface-variant">Publicado el 24 de Mayo, 2024</p>
+</div>
+</div>
+</div>
+<!-- Main Image -->
+<div class="w-full aspect-video md:aspect-[21/9] rounded-xl overflow-hidden mb-stack-lg shadow-sm border border-outline-variant">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfrm-IpPnNwSAPIi-FSbQ_1tLeLYQrJ_cR8AdjIZRI5Ry-bAmXRfpFJNCGLlof-9JxrfreMaOjSPDf6uaPUrIrt9oDSLaMoFv5qJZCExe82fQBTb-0MOP5voQNcW60Z6DQLgtaDWh1zSaWd8Zu75XshQPqQ_eGCO31epS-n2zJnBfVenJjlaUPqkGR7dEpIx96n2qk3jRE1LfkuBdpcvb4vz8OkAbNb7P-tYRJ6LU5UXJ2M1WaXciG"/>
+<div class="bg-surface-container px-4 py-2 border-t border-outline-variant">
+<p class="text-ui-caption italic text-on-surface-variant">Intersección de dos mundos: La nostalgia del objeto físico frente a la eficiencia digital. Fotografía de Marc Rossi.</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Article Content -->
+<article class="max-w-content-max mx-auto px-margin-mobile pb-stack-lg">
+<div class="prose-editorial font-body-md text-body-md leading-relaxed text-primary">
+<p class="first-letter:text-7xl first-letter:font-bold first-letter:text-secondary first-letter:mr-3 first-letter:float-left">
+                    En el umbral de la tercera década del siglo XXI, nos encontramos inmersos en una paradoja tecnológica sin precedentes. Mientras nuestras vidas se digitalizan hasta el último átomo de experiencia, resurge con una fuerza telúrica el deseo por lo tangible. No es una simple nostalgia retroalimentada por el mercado de lo "vintage", sino una respuesta neurobiológica a la saturación de la inmediatez.
+                </p>
+<p>
+                    La memoria, tal como la entendíamos, ha dejado de ser un proceso de almacenamiento interno para convertirse en una serie de punteros hacia servidores remotos. El "donde" ha sustituido al "qué". Sin embargo, el objeto físico —el papel rugoso de una edición dominical, el clic mecánico de una cámara Leica— ofrece un anclaje sensorial que la pantalla, por muy Retina que sea, no logra replicar.
+                </p>
+<blockquote>
+                    "La digitalización es la democratización del acceso, pero también la dilución de la importancia. Cuando todo está a un clic, nada parece tener peso."
+                </blockquote>
+<p>
+                    Estudios recientes sugieren que la retención de información es significativamente mayor cuando se interactúa con medios físicos. El cerebro mapea la información no solo a través del contenido semántico, sino mediante la ubicación espacial en el soporte. Recordamos que esa idea revolucionaria estaba en la esquina inferior derecha de la página 42, con una mancha de café circular.
+                </p>
+<h3 class="font-headline-md text-headline-md-mobile md:text-headline-md mt-stack-lg mb-stack-sm text-primary">El ritual como resistencia</h3>
+<p>
+                    El consumo de información hoy es una actividad frenética, casi industrial. Deslizamos el pulgar (el famoso <i>scroll</i>) en una búsqueda incesante de dopamina visual. Por el contrario, sentarse con un artículo de larga duración requiere una disposición temporal diferente. Es un ritual.
+                </p>
+<!-- Embedded Collaborative Element (Annotation Style) -->
+<p class="bg-secondary/10 border-l-2 border-secondary px-4 py-2 my-stack-md italic text-primary">
+                    Este párrafo ha sido objeto de debate en la mesa de redacción: ¿Es el ritual una forma de elitismo o una necesidad humana básica? 
+                </p>
+<p>
+                    Concluimos este análisis reconociendo que el futuro no es binario. No se trata de analógico contra digital, sino de una simbiosis consciente donde utilicemos la eficiencia de uno para proteger la profundidad del otro.
+                </p>
+</div>
+<!-- Tags Section -->
+<div class="mt-stack-lg pt-stack-md border-t border-outline-variant flex flex-wrap gap-2">
+<span class="text-ui-label-md text-on-surface-variant mr-2">Etiquetas:</span>
+<a class="bg-tertiary/20 hover:bg-tertiary/30 px-3 py-1 rounded text-ui-label-md text-primary font-medium transition-all" href="#">Tecnología</a>
+<a class="bg-tertiary/20 hover:bg-tertiary/30 px-3 py-1 rounded text-ui-label-md text-primary font-medium transition-all" href="#">Filosofía</a>
+<a class="bg-tertiary/20 hover:bg-tertiary/30 px-3 py-1 rounded text-ui-label-md text-primary font-medium transition-all" href="#">Memoria</a>
+<a class="bg-tertiary/20 hover:bg-tertiary/30 px-3 py-1 rounded text-ui-label-md text-primary font-medium transition-all" href="#">Analogía</a>
+</div>
+<!-- Interaction Bar -->
+<div class="flex items-center justify-between mt-stack-lg py-4 border-y border-outline-variant">
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 group transition-all" id="likeButton">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors" id="likeIcon">favorite</span>
+<span class="text-ui-label-lg font-ui-label-lg text-on-surface-variant group-hover:text-secondary" id="likeCount">1.4k</span>
+</button>
+<button class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors">forum</span>
+<span class="text-ui-label-lg font-ui-label-lg text-on-surface-variant group-hover:text-secondary">42 Comentarios</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors">bookmark</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors">share</button>
+</div>
+</div>
+<!-- Comments Section -->
+<section class="mt-stack-lg" id="comments">
+<h3 class="font-headline-md text-headline-md-mobile md:text-headline-md mb-stack-md">Comentarios</h3>
+<!-- Comment Input -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-stack-md mb-stack-lg focus-within:ring-2 focus-within:ring-secondary/20 transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-body-md min-h-[100px] resize-none text-primary" placeholder="Escribe tu opinión o añade una anotación..."></textarea>
+<div class="flex justify-between items-center mt-stack-sm pt-stack-sm border-t border-outline-variant">
+<p class="text-ui-caption text-outline">Comentando como <span class="font-bold text-primary">Invitado</span></p>
+<button class="bg-secondary text-white px-stack-md py-stack-sm rounded font-ui-label-md hover:opacity-90 transition-all shadow-sm">Enviar</button>
+</div>
+</div>
+<!-- Discussion Threads -->
+<div class="space-y-stack-lg">
+<!-- Thread 1 -->
+<div class="flex gap-4">
+<div class="flex-shrink-0">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbb5hvOBdqk32AFUeVymeo0KvBxkhTq7uFEUx03DofWFBZfp8SY0sg4A-hQbHN4_TGuYIAlfezz1jk_zCJjQzWMrIGMOUZUWXl9fZMSvf4yblBHcird2vnTvjCLPHep1xaWIXJsK5SOlKE_wVOx1ex3XqUTEM5S_eLYOVez-VD3oSmDjHL-tg52wyKwfuHcEJv2aHT4g6z6yq6aN_N36dfL6P5ffF-hiO0xpLnqn837XnQwjKuZxpZ"/>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-ui-label-lg text-primary font-bold">Sonia G.</span>
+<span class="text-ui-caption text-on-surface-variant">• Hace 2h</span>
+</div>
+<p class="text-body-md text-primary leading-relaxed">
+                                Excelente reflexión. Creo que el concepto de "ritual" es clave. No solo es el soporte, es la intención que le damos al acto de leer. En digital estamos predispuestos a la interrupción.
+                            </p>
+<div class="flex gap-4 mt-2">
+<button class="text-ui-caption font-bold text-secondary hover:underline">Responder</button>
+<button class="text-ui-caption text-on-surface-variant hover:text-secondary">Me gusta (12)</button>
+</div>
+<!-- Reply -->
+<div class="mt-stack-md pl-stack-md border-l-2 border-secondary/30 space-y-stack-md">
+<div class="flex gap-4">
+<div class="flex-shrink-0">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSgDCY_bH0qAMWNZVsdvTVVTamu4WM9IJJ1UPZ3LfHUgBE_spG37-XDY-ChgBoPDlN1D2Bx20BYSIZmC3Qql56543SYKYGm-hMm4dm6tWg82VKrVad-1RSmImp2C4uWgn--kX02u54bFrx3E_fM0iRe5qyvn7ncvvD3liAm4ExffD0HwvcNFGMSOg0BqAv44yY90XkUs3WD-l2gvvhTDO6sw_B_fCPJJ_iLFIUcy0d6D8OOUvqMNk1"/>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-ui-label-md text-primary font-bold">Javier Montes</span>
+<span class="text-ui-caption text-on-surface-variant">• Hace 1h</span>
+</div>
+<p class="text-ui-label-lg text-primary">
+                                            Totalmente de acuerdo, Sonia. El "modo avión" es hoy en día el mayor lujo intelectual.
+                                        </p>
+<div class="flex gap-4 mt-2">
+<button class="text-ui-caption font-bold text-secondary hover:underline">Responder</button>
+<button class="text-ui-caption text-on-surface-variant hover:text-secondary">Me gusta (3)</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Thread 2 -->
+<div class="flex gap-4">
+<div class="flex-shrink-0">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS9jbPpkEfWJUWA-n4D5us3KvbfksaKnE5lof9dOrFhSHaNQNoy5_eAweCPovnm-rTJ9mpyB8nhfsln_bjGHLy0fsLNOSJBsw9niM1u6dtAz5HYuWGh3kQabrZiJGiOwuUWWKYeZjBkK5vX-ZTNp5j1spDvve7jkk63h2uI6KJxOMkm1BD8Br45viGSNzmFRCUFOe_6yIhZYOnwv0wEVGF_trC8pCajEbPvu2yG9TJBqO-Bh5BKWDu"/>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-ui-label-lg text-primary font-bold">Dr. Roberto K.</span>
+<span class="text-ui-caption text-on-surface-variant">• Hace 4h</span>
+</div>
+<p class="text-body-md text-primary leading-relaxed">
+                                Echo de menos una mención a cómo las interfaces de usuario influyen en esta "pérdida de peso". Si la UI fuera más silenciosa, tal vez la digitalización no sería tan diluyente.
+                            </p>
+<div class="flex gap-4 mt-2">
+<button class="text-ui-caption font-bold text-secondary hover:underline">Responder</button>
+<button class="text-ui-caption text-on-surface-variant hover:text-secondary">Me gusta (28)</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</article>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-stack-lg px-margin-mobile md:px-gutter bg-primary text-white">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div>
+<span class="text-ui-label-lg font-ui-label-lg font-bold text-secondary tracking-tighter">Chronicle Editorial</span>
+<p class="mt-stack-sm text-ui-caption text-white/70 max-w-[400px]">
+                    © 2024 Chronicle Editorial. Periodismo colaborativo de rigor. Comprometidos con la profundidad y la verdad en la era de la información líquida.
+                </p>
+</div>
+<div class="flex flex-wrap gap-x-stack-lg gap-y-stack-sm md:justify-end items-center">
+<a class="text-white/80 hover:text-secondary transition-all text-ui-label-md" href="#">Privacidad</a>
+<a class="text-white/80 hover:text-secondary transition-all text-ui-label-md" href="#">Términos</a>
+<a class="text-white/80 hover:text-secondary transition-all text-ui-label-md" href="#">Redacción</a>
+<a class="text-white/80 hover:text-secondary transition-all text-ui-label-md" href="#">Contacto</a>
+<a class="text-secondary font-bold text-ui-label-md px-3 py-1 border border-secondary rounded" href="#">Suscripciones</a>
+</div>
+</div>
+</footer>
+<!-- Interactive Scripts -->
+<script>
+        // Micro-interaction for Like button
+        const likeButton = document.getElementById('likeButton');
+        const likeIcon = document.getElementById('likeIcon');
+        const likeCount = document.getElementById('likeCount');
+        let liked = false;
+        let count = 1432;
+
+        likeButton.addEventListener('click', () => {
+            liked = !liked;
+            if (liked) {
+                likeIcon.style.fontVariationSettings = "'FILL' 1";
+                likeIcon.classList.add('text-secondary');
+                likeIcon.classList.remove('text-outline');
+                likeCount.classList.add('text-secondary');
+                count++;
+                likeButton.classList.add('scale-110');
+                setTimeout(() => likeButton.classList.remove('scale-110'), 150);
+            } else {
+                likeIcon.style.fontVariationSettings = "'FILL' 0";
+                likeIcon.classList.remove('text-secondary');
+                likeIcon.classList.add('text-outline');
+                likeCount.classList.remove('text-secondary');
+                count--;
+            }
+            likeCount.textContent = count > 999 ? (count/1000).toFixed(1) + 'k' : count;
+        });
+
+        // Scroll observer for fade-in
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('article p, h3, blockquote').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

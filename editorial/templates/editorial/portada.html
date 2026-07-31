@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Punto Crítico | Chronicle Editorial</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "tertiary-container": "#000000",
+                        "on-tertiary-container": "#75859d",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#565e74",
+                        "on-secondary-container": "#ffffff",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#ffb2b7",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary": "#f43f5e", // Coral
+                        "background": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "primary": "#0f172a", // Midnight Blue
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#ffdadb",
+                        "on-secondary-fixed": "#40000d",
+                        "secondary-container": "#dc2c4f", // Coral container
+                        "surface-bright": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed": "#d3e4fe",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-surface": "#191c1e",
+                        "primary-container": "#000000",
+                        "surface-variant": "#e0e3e5",
+                        "primary-fixed": "#dae2fd",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#45464d",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "tertiary": "#64748b", // Slate Gray
+                        "surface": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#92002a",
+                        "on-primary-container": "#7c839b",
+                        "surface-container-highest": "#e0e3e5",
+                        "outline": "#76777d",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary": "#ffffff",
+                        "accent-sky": "#f43f5e" // Mapped to Coral for design continuity
+                },
+                "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                },
+                "spacing": {
+                        "content-max": "720px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "gutter": "24px"
+                },
+                "fontFamily": {
+                        "ui-caption": ["Hanken Grotesk"],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "ui-label-lg": ["Hanken Grotesk"],
+                        "display-lg": ["\"Source Serif 4\""],
+                        "ui-label-md": ["Hanken Grotesk"],
+                        "body-lg": ["\"Source Serif 4\""],
+                        "display-lg-mobile": ["\"Source Serif 4\""],
+                        "headline-md-mobile": ["\"Source Serif 4\""],
+                        "body-md": ["\"Source Serif 4\""]
+                },
+                "fontSize": {
+                        "ui-caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "ui-label-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "ui-label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                }
+              },
+            },
+          }
+        </script>
+    <style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        h1, h2, h3, .editorial-font { font-family: 'Source Serif 4', serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .editorial-shadow {
+            box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.05);
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+
+<!-- Role Switcher Panel -->
+{% if messages %}
+  <div class="bg-secondary text-white text-center py-2 text-ui-caption font-bold">
+    {% for message in messages %}
+      {{ message }}
+    {% endfor %}
+  </div>
+{% endif %}
+<div class="bg-slate-900 text-white/80 py-1.5 px-4 text-xs flex flex-wrap justify-between items-center border-b border-white/10 font-sans gap-2">
+  <div class="flex items-center gap-2">
+    <span class="w-2.5 h-2.5 rounded-full {% if request.user.is_authenticated %}{% if request.user.is_staff %}bg-green-500{% else %}bg-blue-500{% endif %}{% else %}bg-gray-500{% endif %}"></span>
+    <span>Rol actual: 
+      <strong>
+        {% if request.user.is_authenticated %}
+          {% if request.user.is_staff %}
+            Tomás Herrera (Editor / Revisor)
+          {% else %}
+            Elena Valdés (Redactora)
+          {% endif %}
+        {% else %}
+          Visitante Anónimo
+        {% endif %}
+      </strong>
+    </span>
+  </div>
+  <div class="flex items-center gap-4 flex-wrap">
+    <span class="text-white/40">Simular Rol:</span>
+    <a href="{% url 'switch_role' 'redactor' %}" class="hover:text-white transition-colors underline font-semibold">Elena (Redactor)</a>
+    <a href="{% url 'switch_role' 'revisor' %}" class="hover:text-white transition-colors underline font-semibold">Tomás (Revisor)</a>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'switch_role' 'logout' %}" class="text-red-400 hover:text-red-300 transition-colors underline">Cerrar Sesión</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-gutter max-w-container-max mx-auto h-16 bg-primary border-b border-white/10">
+    <div class="flex items-center gap-gutter">
+        <a class="text-headline-md font-headline-md font-bold text-accent-sky tracking-tighter" href="{% url 'portada' %}">Punto Crítico</a>
+        <nav class="hidden md:flex items-center gap-6">
+            <a class="text-ui-label-lg font-ui-label-lg {% if not current_category %}text-accent-sky{% else %}text-white/70{% endif %} hover:text-accent-sky transition-colors" href="{% url 'portada' %}">Todos</a>
+            {% for cat in categories %}
+                <a class="text-ui-label-lg font-ui-label-lg {% if current_category == cat.slug %}text-accent-sky{% else %}text-white/70{% endif %} hover:text-accent-sky transition-colors" href="{% url 'portada' %}?category={{ cat.slug }}">{{ cat.name }}</a>
+            {% endfor %}
+        </nav>
+    </div>
+    <div class="flex items-center gap-4">
+        <!-- Search form -->
+        <form method="GET" action="{% url 'portada' %}" class="hidden md:flex items-center bg-white/10 rounded-full px-4 py-1.5 border border-white/20">
+            <span class="material-symbols-outlined text-accent-sky mr-2" style="font-size: 20px;">search</span>
+            <input class="bg-transparent border-none focus:ring-0 text-ui-label-md w-32 lg:w-48 text-white placeholder:text-white/40" placeholder="Buscar..." type="text" name="q" value="{{ q }}"/>
+        </form>
+        
+        <a class="hidden md:block text-ui-label-md font-ui-label-md text-white/70 hover:text-accent-sky" href="{% url 'panel' %}">Panel</a>
+        
+        <a class="bg-accent-sky text-white px-5 py-2 rounded-lg text-ui-label-md font-ui-label-md hover:opacity-80 transition-all font-bold" href="{% url 'editor_crear' %}">Publicar</a>
+        
+        <div class="w-8 h-8 rounded-full bg-white/10 overflow-hidden border border-white/20 flex items-center justify-center text-white">
+            <span class="material-symbols-outlined" style="font-size: 20px;">person</span>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-stack-lg">
+    
+    <!-- Seccion Articulo Destacado -->
+    <section class="mb-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+        {% if featured_article %}
+        <article class="lg:col-span-8 group cursor-pointer" onclick="window.location='{% url 'articulo' featured_article.slug %}'">
+            <div class="relative overflow-hidden mb-6 aspect-[16/9] rounded-lg editorial-shadow">
+                {% if featured_article.image_url %}
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ featured_article.image_url }}" alt="{{ featured_article.title }}"/>
+                {% else %}
+                    <div class="w-full h-full bg-primary flex items-center justify-center text-white font-bold font-headline-md">Punto Crítico</div>
+                {% endif %}
+                <div class="absolute top-4 left-4">
+                    <span class="bg-secondary text-on-secondary px-3 py-1 rounded-sm text-ui-label-md font-ui-label-md uppercase tracking-wider">{{ featured_article.category.name }}</span>
+                </div>
+            </div>
+            <div>
+                <h1 class="font-display-lg text-display-lg mb-4 group-hover:text-secondary transition-colors leading-tight">
+                    {{ featured_article.title }}
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-6 line-clamp-3 border-l-4 border-secondary pl-6">
+                    {{ featured_article.lead_text }}
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden flex items-center justify-center text-primary-fixed">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </div>
+                    <div>
+                        <p class="text-ui-label-md font-ui-label-md font-bold">{{ featured_article.author.get_full_name|default:featured_article.author.username }}</p>
+                        <p class="text-ui-caption text-on-surface-variant">{{ featured_article.published_date|date:"d \d\e F, Y" }} · {{ featured_article.read_time }} min lectura</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+        {% else %}
+        <div class="lg:col-span-8 bg-surface border border-outline-variant p-10 rounded-lg text-center">
+            <h2 class="font-headline-md text-2xl mb-4">Bienvenido a Punto Crítico</h2>
+            <p class="text-on-surface-variant">Todavía no hay artículos publicados en esta categoría.</p>
+        </div>
+        {% endif %}
+
+        <!-- Barra lateral: Artículos Recientes -->
+        <aside class="lg:col-span-4 space-y-8">
+            <div>
+                <h3 class="font-ui-label-lg text-ui-label-lg border-b-2 border-secondary pb-2 mb-6 uppercase tracking-widest text-primary">Más Leídos</h3>
+                <div class="space-y-6">
+                    {% for art in articles|slice:":3" %}
+                    <div class="flex gap-4 group cursor-pointer" onclick="window.location='{% url 'articulo' art.slug %}'">
+                        <span class="text-headline-md font-headline-md text-accent-sky group-hover:text-secondary transition-colors">0{{ forloop.counter }}</span>
+                        <div>
+                            <h4 class="font-ui-label-md font-bold leading-tight mb-1 group-hover:underline">{{ art.title }}</h4>
+                            <p class="text-ui-caption text-secondary font-bold">{{ art.category.name }} · Por {{ art.author.get_full_name|default:art.author.username }}</p>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="text-ui-caption text-on-surface-variant italic">No hay otros artículos recientes.</p>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Tarjeta Newsletter -->
+            <div class="bg-primary text-white p-6 rounded-lg editorial-shadow border border-accent-sky/20">
+                <h3 class="font-headline-md text-accent-sky mb-2">Punto Crítico Semanal</h3>
+                <p class="text-white/70 text-ui-label-md mb-4">Recibe nuestro análisis profundo directamente en tu bandeja de entrada.</p>
+                <div class="space-y-3">
+                    <input class="w-full bg-white/10 border border-white/20 rounded px-4 py-2 text-white focus:ring-accent-sky focus:border-accent-sky placeholder:text-white/40" placeholder="tu@email.com" type="email"/>
+                    <button class="w-full bg-secondary text-white font-bold py-2 rounded hover:opacity-90 transition-opacity">Suscribirme ahora</button>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <!-- Lista de todos los Artículos Recientes -->
+    <section class="mt-16">
+        <div class="flex items-center justify-between mb-8 border-b border-outline-variant pb-4">
+            <h2 class="font-headline-md text-headline-md">Artículos <span class="text-secondary">Recientes</span></h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for art in articles %}
+            <div class="group border-b border-outline-variant pb-6 flex flex-col justify-between h-full">
+                <div>
+                    <div class="aspect-[4/3] mb-4 overflow-hidden rounded-lg bg-surface-container">
+                        {% if art.image_url %}
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="{{ art.image_url }}" alt="{{ art.title }}"/>
+                        {% else %}
+                            <div class="w-full h-full bg-primary flex items-center justify-center text-white font-bold">Punto Crítico</div>
+                        {% endif %}
+                    </div>
+                    <span class="text-ui-caption font-bold text-accent-sky uppercase tracking-widest mb-2 block">{{ art.category.name }}</span>
+                    <h3 class="font-headline-md text-2xl mb-2 group-hover:text-secondary transition-colors line-clamp-2">{{ art.title }}</h3>
+                    <p class="text-on-surface-variant text-ui-label-md line-clamp-2 mb-4">{{ art.lead_text }}</p>
+                </div>
+                <a class="text-secondary font-bold text-ui-label-md hover:underline flex items-center gap-1 mt-auto" href="{% url 'articulo' art.slug %}">
+                    Leer más <span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+                </a>
+            </div>
+            {% empty %}
+            {% if not featured_article %}
+                <!-- Mostrado arriba -->
+            {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-mobile md:px-gutter mt-stack-lg bg-primary text-white border-t border-accent-sky/20">
+    <div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+        <div class="max-w-md">
+            <a class="text-ui-label-lg font-ui-label-lg font-bold text-accent-sky tracking-tighter block mb-2" href="{% url 'portada' %}">Punto Crítico</a>
+            <p class="text-ui-caption text-white/60">© 2026 Punto Crítico. Periodismo colaborativo de rigor. Comprometidos con la verdad y la profundidad en cada historia.</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-8 gap-y-4">
+            <a class="text-ui-label-md font-ui-label-md text-white/70 hover:text-secondary transition-all" href="#">Privacidad</a>
+            <a class="text-ui-label-md font-ui-label-md text-white/70 hover:text-secondary transition-all" href="#">Términos</a>
+            <a class="text-ui-label-md font-ui-label-md text-white/70 hover:text-secondary transition-all" href="{% url 'panel' %}">Redacción</a>
+            <a class="text-ui-label-md font-ui-label-md text-white/70 hover:text-secondary transition-all" href="#">Contacto</a>
+            <a class="text-ui-label-md font-ui-label-md text-white/70 hover:text-secondary transition-all" href="#">Suscripciones</a>
+        </nav>
+        <div class="flex gap-4">
+            <a class="text-accent-sky hover:text-secondary transition-colors" href="#">
+                <span class="material-symbols-outlined">share</span>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Interaction effect to buttons
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('mousedown', () => {
+            btn.classList.add('opacity-80', 'scale-95');
+        });
+        btn.addEventListener('mouseup', () => {
+            btn.classList.remove('opacity-80', 'scale-95');
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.classList.remove('opacity-80', 'scale-95');
+        });
+    });
+</script>
+</body>
+</html>

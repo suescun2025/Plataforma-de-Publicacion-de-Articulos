@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{{ article.title }} | Punto Crítico</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "primary": "#0f172a", // Midnight Blue
+                        "secondary": "#f43f5e", // Coral
+                        "tertiary": "#64748b", // Slate Gray
+                        "background": "#f7f9fb", // Ghost White
+                        "surface": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#45464d",
+                        "outline-variant": "#e0e3e5",
+                        "surface-container": "#f2f4f6"
+                },
+                "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                },
+                "spacing": {
+                        "content-max": "720px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "gutter": "24px"
+                },
+                "fontFamily": {
+                        "ui-caption": ["Hanken Grotesk"],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "ui-label-lg": ["Hanken Grotesk"],
+                        "display-lg": ["\"Source Serif 4\""],
+                        "ui-label-md": ["Hanken Grotesk"],
+                        "body-lg": ["\"Source Serif 4\""],
+                        "display-lg-mobile": ["\"Source Serif 4\""],
+                        "headline-md-mobile": ["\"Source Serif 4\""],
+                        "body-md": ["\"Source Serif 4\""]
+                },
+                "fontSize": {
+                        "ui-caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "ui-label-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "ui-label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                }
+              },
+            },
+          }
+        </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .prose-editorial p { margin-bottom: 1.5rem; color: #191c1e; }
+        .prose-editorial blockquote {
+            border-left: 4px solid #f43f5e;
+            padding-left: 1.5rem;
+            font-style: italic;
+            font-size: 1.25rem;
+            margin: 2rem 0;
+            color: #45464d;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #f43f5e; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary selection:text-white">
+
+<!-- Role Switcher Panel -->
+{% if messages %}
+  <div class="bg-secondary text-white text-center py-2 text-ui-caption font-bold">
+    {% for message in messages %}
+      {{ message }}
+    {% endfor %}
+  </div>
+{% endif %}
+<div class="bg-slate-900 text-white/80 py-1.5 px-4 text-xs flex flex-wrap justify-between items-center border-b border-white/10 font-sans gap-2">
+  <div class="flex items-center gap-2">
+    <span class="w-2.5 h-2.5 rounded-full {% if request.user.is_authenticated %}{% if request.user.is_staff %}bg-green-500{% else %}bg-blue-500{% endif %}{% else %}bg-gray-500{% endif %}"></span>
+    <span>Rol actual: 
+      <strong>
+        {% if request.user.is_authenticated %}
+          {% if request.user.is_staff %}
+            Tomás Herrera (Editor / Revisor)
+          {% else %}
+            Elena Valdés (Redactora)
+          {% endif %}
+        {% else %}
+          Visitante Anónimo
+        {% endif %}
+      </strong>
+    </span>
+  </div>
+  <div class="flex items-center gap-4 flex-wrap">
+    <span class="text-white/40">Simular Rol:</span>
+    <a href="{% url 'switch_role' 'redactor' %}" class="hover:text-white transition-colors underline font-semibold">Elena (Redactor)</a>
+    <a href="{% url 'switch_role' 'revisor' %}" class="hover:text-white transition-colors underline font-semibold">Tomás (Revisor)</a>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'switch_role' 'logout' %}" class="text-red-400 hover:text-red-300 transition-colors underline">Cerrar Sesión</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- TopNavBar -->
+<nav class="sticky top-0 z-50 w-full bg-primary border-b border-white/10">
+    <div class="flex justify-between items-center px-margin-mobile md:px-gutter max-w-container-max mx-auto h-16">
+        <div class="flex items-center gap-stack-lg">
+            <a class="text-headline-md font-headline-md font-bold text-white tracking-tighter" href="{% url 'portada' %}">Punto Crítico</a>
+        </div>
+        <div class="flex items-center gap-stack-md">
+            <a class="hidden md:block text-white/70 hover:text-secondary transition-colors text-ui-label-lg" href="{% url 'portada' %}">Volver a la portada</a>
+            <a class="hidden md:block text-white/70 hover:text-secondary transition-colors text-ui-label-lg" href="{% url 'panel' %}">Panel</a>
+            <a class="bg-secondary text-white px-stack-md py-stack-sm rounded hover:opacity-90 transition-all font-ui-label-md font-bold" href="{% url 'editor_crear' %}">Publicar</a>
+        </div>
+    </div>
+</nav>
+
+<main class="relative">
+    <header class="w-full pt-stack-lg">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+            <div class="flex flex-col items-center text-center mb-stack-lg">
+                <div class="flex items-center gap-2 mb-stack-sm">
+                    <span class="bg-secondary/15 text-secondary px-3 py-1 rounded-full text-ui-caption font-bold">{{ article.category.name }}</span>
+                    <span class="text-on-surface-variant text-ui-caption">•</span>
+                    <span class="text-on-surface-variant text-ui-caption font-ui-label-md">{{ article.read_time }} Min lectura</span>
+                    {% if article.status != 'published' %}
+                    <span class="text-ui-caption bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-bold uppercase">{{ article.get_status_display }}</span>
+                    {% endif %}
+                </div>
+                <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg max-w-[900px] mb-stack-md text-primary leading-tight">
+                    {{ article.title }}
+                </h1>
+                <div class="flex items-center gap-4 mt-stack-md">
+                    <div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant bg-surface flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined" style="font-size: 28px;">person</span>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-ui-label-lg text-primary">{{ article.author.get_full_name|default:article.author.username }}</p>
+                        <p class="font-ui-caption text-on-surface-variant">Publicado el {{ article.published_date|date:"d \d\e F, Y" }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Image -->
+            <div class="w-full aspect-video md:aspect-[21/9] rounded-xl overflow-hidden mb-stack-lg shadow-sm border border-outline-variant">
+                {% if article.image_url %}
+                    <img class="w-full h-full object-cover" src="{{ article.image_url }}" alt="{{ article.title }}"/>
+                {% else %}
+                    <div class="w-full h-full bg-primary flex items-center justify-center text-white font-bold">Punto Crítico</div>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <article class="max-w-content-max mx-auto px-margin-mobile pb-stack-lg">
+        <!-- Content -->
+        <div class="prose-editorial font-body-md text-body-md leading-relaxed text-primary">
+            <p class="first-letter:text-7xl first-letter:font-bold first-letter:text-secondary first-letter:mr-3 first-letter:float-left font-body-lg text-xl mb-6">
+                {{ article.lead_text }}
+            </p>
+            {{ article.content|safe|linebreaks }}
+        </div>
+
+        <!-- Tags -->
+        {% if article.tags.exists %}
+        <div class="mt-stack-lg pt-stack-md border-t border-outline-variant flex flex-wrap gap-2 items-center">
+            <span class="text-ui-label-md text-on-surface-variant mr-2">Etiquetas:</span>
+            {% for tag in article.tags.all %}
+                <span class="bg-tertiary/10 px-3 py-1 rounded text-ui-label-md text-primary font-medium">{{ tag.name }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Interaction Bar -->
+        <div class="flex items-center justify-between mt-stack-lg py-4 border-y border-outline-variant">
+            <div class="flex items-center gap-6">
+                <!-- Like form -->
+                <form method="POST" action="{% url 'articulo' article.slug %}" class="inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="toggle_like" value="1"/>
+                    <button type="submit" class="flex items-center gap-2 group transition-all">
+                        <span class="material-symbols-outlined {% if liked %}text-secondary{% else %}text-outline{% endif %} group-hover:text-secondary transition-colors" style="{% if liked %}font-variation-settings: 'FILL' 1;{% endif %}">favorite</span>
+                        <span class="text-ui-label-lg font-ui-label-lg {% if liked %}text-secondary{% else %}text-on-surface-variant{% endif %} group-hover:text-secondary">{{ likes_count }} Likes</span>
+                    </button>
+                </form>
+
+                <div class="flex items-center gap-2 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-outline">forum</span>
+                    <span class="text-ui-label-lg font-ui-label-lg">{{ comments.count }} Comentarios</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors">bookmark</button>
+                <button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors">share</button>
+            </div>
+        </div>
+
+        <!-- Comments Section -->
+        <section class="mt-stack-lg" id="comments">
+            <h3 class="font-headline-md text-headline-md-mobile md:text-headline-md mb-stack-md">Comentarios</h3>
+            
+            <!-- Comment Input -->
+            <form method="POST" action="{% url 'articulo' article.slug %}" class="bg-surface-container border border-outline-variant rounded-xl p-stack-md mb-stack-lg focus-within:ring-2 focus-within:ring-secondary/20 transition-all">
+                {% csrf_token %}
+                <textarea name="comment_text" required class="w-full bg-transparent border-none focus:ring-0 text-body-md min-h-[100px] resize-none text-primary" placeholder="Escribe tu opinión o añade una anotación..."></textarea>
+                <div class="flex justify-between items-center mt-stack-sm pt-stack-sm border-t border-outline-variant">
+                    <p class="text-ui-caption text-outline">Comentando como 
+                        <span class="font-bold text-primary">
+                            {% if request.user.is_authenticated %}
+                                {{ request.user.get_full_name|default:request.user.username }}
+                            {% else %}
+                                Invitado (Simula rol para iniciar sesión)
+                            {% endif %}
+                        </span>
+                    </p>
+                    <button type="submit" class="bg-secondary text-white px-stack-md py-stack-sm rounded font-ui-label-md hover:opacity-90 transition-all shadow-sm">Enviar</button>
+                </div>
+            </form>
+
+            <!-- Discussion Threads -->
+            <div class="space-y-stack-lg">
+                {% for comment in comments %}
+                <div class="flex gap-4 border-b border-outline-variant/30 pb-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined">person</span>
+                        </div>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="font-ui-label-lg text-primary font-bold">{{ comment.user.get_full_name|default:comment.user.username }}</span>
+                            <span class="text-ui-caption text-on-surface-variant">• {{ comment.created_date|timesince }}</span>
+                        </div>
+                        <p class="text-body-md text-primary leading-relaxed">
+                            {{ comment.text|linebreaksbr }}
+                        </p>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-ui-label-md text-on-surface-variant italic">No hay comentarios aún. ¡Sé el primero en opinar!</p>
+                {% endfor %}
+            </div>
+        </section>
+    </article>
+</main>
+
+<footer class="w-full py-stack-lg px-margin-mobile md:px-gutter bg-primary text-white">
+    <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+        <div>
+            <span class="text-ui-label-lg font-ui-label-lg font-bold text-secondary tracking-tighter">Punto Crítico</span>
+            <p class="mt-stack-sm text-ui-caption text-white/70 max-w-[400px]">
+                © 2026 Punto Crítico. Periodismo colaborativo de rigor. Comprometidos con la profundidad y la verdad en la era de la información líquida.
+            </p>
+        </div>
+        <div class="flex flex-wrap gap-x-stack-lg gap-y-stack-sm md:justify-end items-center">
+            <a class="text-white/80 hover:text-secondary transition-all text-ui-label-md" href="#">Privacidad</a>
+            <a class="text-white/80 hover:text-secondary transition-all text-ui-label-md" href="#">Términos</a>
+            <a class="text-white/80 hover:text-secondary transition-all text-ui-label-md" href="{% url 'panel' %}">Redacción</a>
+            <a class="text-white/80 hover:text-secondary transition-all text-ui-label-md" href="#">Contacto</a>
+            <a class="text-secondary font-bold text-ui-label-md px-3 py-1 border border-secondary rounded" href="#">Suscripciones</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Scroll observer for fade-in
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('article p, h3, blockquote').forEach(el => {
+        el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+        observer.observe(el);
+    });
+</script>
+</body>
+</html>

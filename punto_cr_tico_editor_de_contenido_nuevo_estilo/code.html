@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chronicle Editorial - Editor de Artículos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#565e74",
+                    "on-error": "#ffffff",
+                    "tertiary": "#64748b", // Slate Gray
+                    "surface-dim": "#d8dadc",
+                    "on-tertiary-container": "#75859d",
+                    "on-primary-container": "#7c839b",
+                    "secondary": "#f43f5e", // Coral
+                    "secondary-fixed": "#ffdadb",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#92002a",
+                    "tertiary-fixed": "#d3e4fe",
+                    "secondary-fixed-dim": "#ffb2b7",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#c6c6cd",
+                    "on-surface-variant": "#45464d",
+                    "primary-container": "#131b2e",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-background": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "background": "#f7f9fb",
+                    "on-secondary-fixed": "#40000d",
+                    "inverse-surface": "#2d3133",
+                    "primary-fixed": "#dae2fd",
+                    "secondary-container": "#dc2c4f",
+                    "on-primary-fixed": "#131b2e",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "inverse-primary": "#bec6e0",
+                    "surface-container-high": "#e6e8ea",
+                    "on-secondary-container": "#fffbff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-bright": "#f7f9fb",
+                    "primary": "#0f172a", // Midnight Blue
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#0b1c30",
+                    "surface-container-low": "#f2f4f6",
+                    "surface": "#f7f9fb",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-error-container": "#93000a",
+                    "outline": "#76777d",
+                    "on-surface": "#191c1e",
+                    "sky-blue": "#64748b", // Mapped to Slate Gray
+                    "fuchsia": "#f43f5e" // Mapped to Coral
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "container-max": "1280px",
+                    "content-max": "720px",
+                    "stack-sm": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["\"Source Serif 4\""],
+                    "display-lg-mobile": ["\"Source Serif 4\""],
+                    "headline-md-mobile": ["\"Source Serif 4\""],
+                    "body-md": ["\"Source Serif 4\""],
+                    "ui-label-lg": ["Hanken Grotesk"],
+                    "ui-caption": ["Hanken Grotesk"],
+                    "headline-md": ["\"Source Serif 4\""],
+                    "ui-label-md": ["Hanken Grotesk"],
+                    "display-lg": ["\"Source Serif 4\""]
+            },
+            "fontSize": {
+                    "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "ui-label-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "ui-caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "ui-label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+            font-family: 'Source Serif 4', serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .editor-container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .floating-action-bar {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 100;
+        }
+        textarea:focus, input:focus {
+            outline: none;
+        }
+        @media (max-width: 1200px) {
+            .side-meta {
+                position: relative;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="bg-white sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-gutter max-w-container-max mx-auto h-16 border-b border-outline-variant">
+<div class="flex items-center gap-stack-md">
+<span class="text-headline-md font-headline-md font-bold text-primary tracking-tighter">Chronicle Editorial</span>
+</div>
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface-variant hover:text-fuchsia transition-colors text-ui-label-lg font-ui-label-lg" href="#">Política</a>
+<a class="text-on-surface-variant hover:text-fuchsia transition-colors text-ui-label-lg font-ui-label-lg" href="#">Cultura</a>
+<a class="text-on-surface-variant hover:text-fuchsia transition-colors text-ui-label-lg font-ui-label-lg" href="#">Ciencia</a>
+<a class="text-on-surface-variant hover:text-fuchsia transition-colors text-ui-label-lg font-ui-label-lg" href="#">Opinión</a>
+</nav>
+<div class="flex items-center gap-stack-md">
+<button class="bg-primary text-on-primary px-stack-md py-stack-sm rounded hover:bg-fuchsia transition-all text-ui-label-lg font-ui-label-lg">Publicar</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a senior editor with a friendly expression. The lighting is soft and directional, typical of an editorial corporate headshot. The background is a clean, neutral grey that complements the modern and professional Chronicle Editorial brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsT1dRwuH9ioFoFM9q5RjPD9hACwe2uqR4kcHW-fGjPmgTOx9hasYOpgl99k1GHWQL-6uTajNmuvXvzz13d8LVjgvJ18CfwrjJOey4SpI6aFXBxCqS4_qKLV7K57S0i2GPpJUuEUkupwSy5KwlrXKp-iT-TYn___CdQ7G7qYG7gZWKF504nS3nTjL8TPoxAFfmfQ_D_H-FT3WfxC38_eD3noBug8ulIJ3KkZyCRXxq8VBdgVk2tZGd"/>
+</div>
+</div>
+</header>
+<main class="flex min-h-screen relative py-stack-lg px-margin-mobile">
+<!-- SideNavBar (Contextual Editor View) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] w-64 p-stack-md border-r border-outline-variant bg-white">
+<div class="mb-stack-lg">
+<p class="text-ui-label-lg font-ui-label-lg font-bold text-primary mb-1">Redacción</p>
+<p class="text-ui-caption font-ui-caption text-on-surface-variant">Editor Jefe</p>
+</div>
+<nav class="flex flex-col gap-unit">
+<a class="flex items-center gap-stack-sm px-stack-md py-3 text-on-surface-variant hover:bg-sky-blue/30 rounded transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-ui-label-md font-ui-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-sm px-stack-md py-3 bg-fuchsia text-on-secondary rounded transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-ui-label-md font-ui-label-md">Artículos</span>
+</a>
+<a class="flex items-center gap-stack-sm px-stack-md py-3 text-on-surface-variant hover:bg-sky-blue/30 rounded transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-ui-label-md font-ui-label-md">Colaboradores</span>
+</a>
+<a class="flex items-center gap-stack-sm px-stack-md py-3 text-on-surface-variant hover:bg-sky-blue/30 rounded transition-all" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="text-ui-label-md font-ui-label-md">Comentarios</span>
+</a>
+</nav>
+<div class="mt-auto pt-stack-md border-t border-outline-variant">
+<a class="flex items-center gap-stack-sm px-stack-md py-3 text-on-surface-variant hover:bg-sky-blue/30 rounded transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-ui-label-md font-ui-label-md">Ayuda</span>
+</a>
+<a class="flex items-center gap-stack-sm px-stack-md py-3 text-on-surface-variant hover:bg-sky-blue/30 rounded transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-ui-label-md font-ui-label-md">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Editor Canvas -->
+<div class="flex-1 lg:ml-64 flex flex-col items-center">
+<div class="editor-container w-full">
+<!-- Hero Cover Image Section -->
+<div class="group relative w-full aspect-[21/9] bg-surface-container-high rounded overflow-hidden mb-stack-lg border border-outline-variant transition-all hover:border-fuchsia cursor-pointer">
+<div class="absolute inset-0 flex flex-col items-center justify-center text-on-surface-variant group-hover:text-fuchsia transition-colors">
+<span class="material-symbols-outlined text-4xl mb-2">add_a_photo</span>
+<p class="text-ui-label-lg font-ui-label-lg">Subir Imagen de Portada</p>
+<p class="text-ui-caption font-ui-caption opacity-60">Recomendado: 1920x820px</p>
+</div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity" data-alt="A minimalist, wide-angle cinematic shot of a vast library with modern architecture. The image features clean lines, high ceilings, and floor-to-ceiling bookshelves, bathed in soft, natural morning light. The color palette is composed of muted grays, warm wood tones, and soft whites, creating a peaceful and intellectual atmosphere consistent with a high-end editorial environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsSk4__fMDmsfH36hfBcM65Pm58pVrBGFMObiMcRyrXgCscVKF8dW9vwkxMMlk8-CJqMvUNtwWr3d8UKl75DJKltIIUloibYTxnZtLpjVt-7V_AcjRlk0xF8EfWO5DX2v-STqMeWvFm1zoOsLosvILdUqmkkEEkoT7bnutW8AN1IQ_NgDu82HZTk4EBtPDrWtG4Ps9UJ3-zs_wzg4Rpvaww68awNWdzsYo0QW2nHIx06GVmtkiY5T2"/>
+</div>
+<!-- Article Metadata -->
+<div class="mb-stack-lg flex flex-wrap gap-stack-md items-end">
+<div class="flex-1 min-w-[200px]">
+<label class="block text-ui-label-md font-ui-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Categoría</label>
+<select class="w-full bg-transparent border-b border-outline-variant py-2 font-ui-label-lg focus:border-fuchsia focus:ring-0 transition-colors appearance-none">
+<option>Seleccionar Categoría</option>
+<option>Política</option>
+<option>Cultura</option>
+<option>Ciencia</option>
+<option>Opinión</option>
+<option>Archivo</option>
+</select>
+</div>
+<div class="flex-1 min-w-[200px]">
+<label class="block text-ui-label-md font-ui-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Etiquetas</label>
+<input class="w-full bg-transparent border-b border-outline-variant py-2 font-ui-label-lg focus:border-fuchsia focus:ring-0 transition-colors" placeholder="Separadas por comas..." type="text"/>
+</div>
+</div>
+<!-- Headline Area -->
+<div class="mb-stack-md">
+<textarea class="w-full bg-transparent text-display-lg font-display-lg resize-none overflow-hidden placeholder:text-surface-dim leading-tight min-h-[60px] text-primary" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'" placeholder="Título del Artículo"></textarea>
+</div>
+<!-- Reading/Writing Canvas -->
+<div class="relative prose prose-lg max-w-none">
+<textarea class="w-full min-h-[600px] bg-transparent text-body-lg font-body-lg resize-none leading-relaxed placeholder:text-surface-dim text-primary border-none p-0 focus:ring-0" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'" placeholder="Comienza a escribir tu historia..."></textarea>
+<!-- Collaboration Note -->
+<div class="hidden md:block absolute -right-32 top-24 w-28 group">
+<div class="p-2 bg-sky-blue/20 border-l-2 border-sky-blue rounded-r text-ui-caption font-ui-caption text-on-surface-variant opacity-80 group-hover:opacity-100 transition-opacity cursor-pointer">
+<p class="font-bold mb-1 text-primary">Nota del Editor</p>
+<p>Revisar rigor de esta fuente.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Actions -->
+<div class="floating-action-bar">
+<button class="bg-white text-primary px-6 py-3 rounded shadow-lg border border-outline-variant hover:bg-sky-blue/10 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined">save</span>
+<span class="text-ui-label-lg font-ui-label-lg">Guardar Borrador</span>
+</button>
+<button class="bg-fuchsia text-on-secondary px-6 py-3 rounded shadow-lg hover:opacity-90 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined">send</span>
+<span class="text-ui-label-lg font-ui-label-lg">Enviar a Revisión</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-mobile md:px-gutter mt-stack-lg bg-white border-t border-outline-variant">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-stack-md">
+<div class="flex flex-col gap-1">
+<span class="text-ui-label-lg font-ui-label-lg font-bold text-primary">Chronicle Editorial</span>
+<p class="text-ui-caption font-ui-caption text-on-surface-variant">© 2024 Chronicle Editorial. Periodismo colaborativo de rigor.</p>
+</div>
+<nav class="flex gap-gutter">
+<a class="text-ui-caption font-ui-caption text-on-surface-variant hover:text-fuchsia transition-colors" href="#">Privacidad</a>
+<a class="text-ui-caption font-ui-caption text-on-surface-variant hover:text-fuchsia transition-colors" href="#">Términos</a>
+<a class="text-ui-caption font-ui-caption text-on-surface-variant hover:text-fuchsia transition-colors" href="#">Contacto</a>
+<a class="text-ui-caption font-ui-caption text-on-surface-variant hover:text-fuchsia transition-colors" href="#">Suscripciones</a>
+</nav>
+</div>
+</footer>
+<script>
+    // Simple micro-interaction for auto-growing textareas
+    document.querySelectorAll('textarea').forEach(el => {
+        el.addEventListener('input', () => {
+            el.style.height = 'auto';
+            el.style.height = el.scrollHeight + 'px';
+        });
+        // Trigger once for initial content if any
+        el.style.height = 'auto';
+        el.style.height = el.scrollHeight + 'px';
+    });
+
+    // Floating action bar scroll behavior
+    let lastScrollTop = 0;
+    const fab = document.querySelector('.floating-action-bar');
+    
+    window.addEventListener("scroll", function() {
+        let st = window.pageYOffset || document.documentElement.scrollTop;
+        if (st > lastScrollTop && st > 100) {
+            // Scroll Down
+            fab.style.transform = "translateY(20px)";
+            fab.style.opacity = "0.6";
+        } else {
+            // Scroll Up
+            fab.style.transform = "translateY(0)";
+            fab.style.opacity = "1";
+        }
+        lastScrollTop = st <= 0 ? 0 : st;
+    }, false);
+</script>
+</body></html>

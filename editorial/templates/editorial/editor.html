@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% if article %}Editar: {{ article.title }}{% else %}Nueva Historia{% endif %} | Punto Crítico</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "primary": "#0f172a", // Midnight Blue
+                        "secondary": "#f43f5e", // Coral
+                        "tertiary": "#64748b", // Slate Gray
+                        "background": "#f7f9fb", // Ghost White
+                        "surface": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#45464d",
+                        "outline-variant": "#c6c6cd",
+                        "surface-container": "#eceef0",
+                        "sky-blue": "#64748b", // Mapped to Slate Gray
+                        "fuchsia": "#f43f5e" // Mapped to Coral
+                },
+                "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                },
+                "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "container-max": "1280px",
+                        "content-max": "720px",
+                        "stack-sm": "8px",
+                        "gutter": "24px"
+                },
+                "fontFamily": {
+                        "ui-caption": ["Hanken Grotesk"],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "ui-label-lg": ["Hanken Grotesk"],
+                        "display-lg": ["\"Source Serif 4\""],
+                        "ui-label-md": ["Hanken Grotesk"],
+                        "body-lg": ["\"Source Serif 4\""],
+                        "display-lg-mobile": ["\"Source Serif 4\""],
+                        "headline-md-mobile": ["\"Source Serif 4\""],
+                        "body-md": ["\"Source Serif 4\""]
+                },
+                "fontSize": {
+                        "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "ui-label-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "ui-caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "ui-label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                }
+              },
+            },
+          }
+        </script>
+    <style>
+        body {
+            background-color: #f7f9fb;
+            color: #191c1e;
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+        .editorial-font {
+            font-family: 'Source Serif 4', serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .editor-container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .floating-action-bar {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 100;
+        }
+        textarea:focus, input:focus, select:focus {
+            outline: none;
+            border-color: #f43f5e !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased">
+
+<!-- Role Switcher Panel -->
+{% if messages %}
+  <div class="bg-secondary text-white text-center py-2 text-ui-caption font-bold">
+    {% for message in messages %}
+      {{ message }}
+    {% endfor %}
+  </div>
+{% endif %}
+<div class="bg-slate-900 text-white/80 py-1.5 px-4 text-xs flex flex-wrap justify-between items-center border-b border-white/10 font-sans gap-2">
+  <div class="flex items-center gap-2">
+    <span class="w-2.5 h-2.5 rounded-full {% if request.user.is_authenticated %}{% if request.user.is_staff %}bg-green-500{% else %}bg-blue-500{% endif %}{% else %}bg-gray-500{% endif %}"></span>
+    <span>Rol actual: 
+      <strong>
+        {% if request.user.is_authenticated %}
+          {% if request.user.is_staff %}
+            Tomás Herrera (Editor / Revisor)
+          {% else %}
+            Elena Valdés (Redactora)
+          {% endif %}
+        {% else %}
+          Visitante Anónimo
+        {% endif %}
+      </strong>
+    </span>
+  </div>
+  <div class="flex items-center gap-4 flex-wrap">
+    <span class="text-white/40">Simular Rol:</span>
+    <a href="{% url 'switch_role' 'redactor' %}" class="hover:text-white transition-colors underline font-semibold">Elena (Redactor)</a>
+    <a href="{% url 'switch_role' 'revisor' %}" class="hover:text-white transition-colors underline font-semibold">Tomás (Revisor)</a>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'switch_role' 'logout' %}" class="text-red-400 hover:text-red-300 transition-colors underline">Cerrar Sesión</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- TopNavBar -->
+<header class="bg-white sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile md:px-gutter max-w-container-max mx-auto h-16 border-b border-outline-variant">
+    <div class="flex items-center gap-stack-md">
+        <a class="text-headline-md font-headline-md font-bold text-primary tracking-tighter" href="{% url 'portada' %}">Punto Crítico</a>
+    </div>
+    <div class="flex items-center gap-stack-md">
+        <a class="text-on-surface-variant hover:text-secondary transition-colors text-ui-label-lg font-ui-label-lg" href="{% url 'portada' %}">Inicio</a>
+        <a class="text-on-surface-variant hover:text-secondary transition-colors text-ui-label-lg font-ui-label-lg" href="{% url 'panel' %}">Panel</a>
+    </div>
+</header>
+
+<form method="POST" action="{% if article %}{% url 'editor_editar' article.slug %}{% else %}{% url 'editor_crear' %}{% endif %}">
+    {% csrf_token %}
+    <main class="flex min-h-screen relative py-stack-lg px-margin-mobile">
+        
+        <!-- SideNavBar (Contextual Editor View) -->
+        <aside class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] w-64 p-stack-md border-r border-outline-variant bg-white">
+            <div class="mb-stack-lg">
+                <p class="text-ui-label-lg font-ui-label-lg font-bold text-primary mb-1">Área de Redacción</p>
+                <p class="text-ui-caption font-ui-caption text-on-surface-variant">Estás redactando una historia.</p>
+            </div>
+            <nav class="flex flex-col gap-unit">
+                <a class="flex items-center gap-stack-sm px-stack-md py-3 text-on-surface-variant hover:bg-slate-100 rounded transition-all" href="{% url 'portada' %}">
+                    <span class="material-symbols-outlined">home</span>
+                    <span class="text-ui-label-md font-ui-label-md">Portada</span>
+                </a>
+                <a class="flex items-center gap-stack-sm px-stack-md py-3 text-on-surface-variant hover:bg-slate-100 rounded transition-all" href="{% url 'panel' %}">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="text-ui-label-md font-ui-label-md">Dashboard</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Editor Canvas -->
+        <div class="flex-1 lg:ml-64 flex flex-col items-center">
+            <div class="editor-container w-full">
+                <!-- Cover Image Mockup -->
+                <div class="group relative w-full aspect-[21/9] bg-slate-200 rounded overflow-hidden mb-stack-lg border border-outline-variant transition-all hover:border-secondary flex items-center justify-center">
+                    <div class="absolute flex flex-col items-center justify-center text-on-surface-variant">
+                        <span class="material-symbols-outlined text-4xl mb-2">landscape</span>
+                        <p class="text-ui-label-lg font-ui-label-lg">Resalte Editorial Activo</p>
+                        <p class="text-ui-caption font-ui-caption opacity-60">Punto Crítico - Entorno de Escritura</p>
+                    </div>
+                </div>
+
+                <!-- Article Metadata -->
+                <div class="mb-stack-lg flex flex-wrap gap-stack-md items-end">
+                    <div class="flex-1 min-w-[200px]">
+                        <label class="block text-ui-label-md font-ui-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Categoría</label>
+                        <select name="category" required class="w-full bg-transparent border-b border-outline-variant py-2 font-ui-label-lg focus:border-secondary focus:ring-0 transition-colors">
+                            <option value="">Seleccionar Categoría</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}" {% if article.category.id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="flex-1 min-w-[200px]">
+                        <label class="block text-ui-label-md font-ui-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Etiquetas (tags)</label>
+                        <input name="tags" value="{{ article_tags }}" class="w-full bg-transparent border-b border-outline-variant py-2 font-ui-label-lg focus:border-secondary focus:ring-0 transition-colors" placeholder="Separadas por comas..." type="text"/>
+                    </div>
+                </div>
+
+                <!-- Headline Area -->
+                <div class="mb-stack-md">
+                    <textarea name="title" required class="w-full bg-transparent text-display-lg font-display-lg resize-none overflow-hidden placeholder:text-slate-300 leading-tight min-h-[60px] text-primary border-none p-0 focus:ring-0 editorial-font" placeholder="Título del Artículo">{{ article.title|default:'' }}</textarea>
+                </div>
+
+                <!-- Headline Subtitle / Lead Text -->
+                <div class="mb-stack-md border-l-4 border-secondary pl-4">
+                    <textarea name="lead_text" required class="w-full bg-transparent text-xl resize-none overflow-hidden placeholder:text-slate-400 leading-relaxed min-h-[40px] text-on-surface-variant border-none p-0 focus:ring-0 font-sans" placeholder="Texto de introducción o copete del artículo...">{{ article.lead_text|default:'' }}</textarea>
+                </div>
+
+                <!-- Reading/Writing Canvas -->
+                <div class="relative prose prose-lg max-w-none mt-8">
+                    <textarea name="content" required class="w-full min-h-[400px] bg-transparent text-body-lg font-body-lg resize-none leading-relaxed placeholder:text-slate-300 text-primary border-none p-0 focus:ring-0 editorial-font" placeholder="Comienza a escribir tu historia...">{{ article.content|default:'' }}</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Actions -->
+        <div class="floating-action-bar">
+            <button type="submit" name="status" value="draft" class="bg-white text-primary px-6 py-3 rounded-full shadow-lg border border-outline-variant hover:bg-slate-50 transition-all active:scale-95 flex items-center gap-2 font-bold font-ui-label-md">
+                <span class="material-symbols-outlined">save</span>
+                <span>Guardar Borrador</span>
+            </button>
+            <button type="submit" name="status" value="review" class="bg-secondary text-white px-6 py-3 rounded-full shadow-lg hover:opacity-90 transition-all active:scale-95 flex items-center gap-2 font-bold font-ui-label-md">
+                <span class="material-symbols-outlined">send</span>
+                <span>Enviar a Revisión</span>
+            </button>
+        </div>
+    </main>
+</form>
+
+<footer class="w-full py-stack-lg px-margin-mobile md:px-gutter mt-stack-lg bg-white border-t border-outline-variant">
+    <div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-stack-md">
+        <div class="flex flex-col gap-1">
+            <span class="text-ui-label-lg font-ui-label-lg font-bold text-primary">Punto Crítico</span>
+            <p class="text-ui-caption font-ui-caption text-on-surface-variant">© 2026 Punto Crítico. Periodismo colaborativo de rigor.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Simple micro-interaction for auto-growing textareas
+    document.querySelectorAll('textarea').forEach(el => {
+        const adjustHeight = () => {
+            el.style.height = 'auto';
+            el.style.height = el.scrollHeight + 'px';
+        };
+        el.addEventListener('input', adjustHeight);
+        adjustHeight();
+    });
+</script>
+</body>
+</html>
